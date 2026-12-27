@@ -1,7 +1,116 @@
 <!DOCTYPE html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AIことば — AIに合言葉を言わせて扉を開ける謎解き</title>
+<meta name="description" content="AIが合言葉を言うと、扉が開く。言葉カードを本物の小さなAIに読ませて解く、じっくり考える謎解きパズル。無料、登録なし。スマホで遊べます。">
+<link rel="canonical" href="https://jmperial.github.io/aikotoba/">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIことば">
+<meta property="og:title" content="AIことば — AIに合言葉を言わせて扉を開ける謎解き">
+<meta property="og:description" content="AIが合言葉を言うと、扉が開く。言葉カードを本物の小さなAIに読ませて解く、じっくり考える謎解きパズル。無料、登録なし。スマホで遊べます。">
+<meta property="og:url" content="https://jmperial.github.io/aikotoba/">
+<meta property="og:image" content="https://jmperial.github.io/aikotoba/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIことば</title>
-<p>「AIことば」は、いま公開の準備をしています。もうすこし お待ちください。</p>
+<meta name="theme-color" content="#FFDD00">
+<script>
+/* 読みこみ中の 表示を 出す。ファイルが 届かない・動かない時は、わけと「もう一度 読みこむ」を 出す（黄色いだけの 画面で 止まらないように） */
+(function (d) {
+  var said, gone, here = location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, ''), mine = function (u, dir) { return String(u || '').indexOf(here + (dir || '')) >= 0; }; // gone: 要る ファイルが 届かなかった
+  var NET = '読みこめなかった。<br><span class="nb">電波の よい所で、</span><span class="nb">もう一度 ためそう。</span>', OLD = '<span class="nb">このブラウザーでは</span> <span class="nb">動かなかった。</span><br><span class="nb">Chromeか Safariを</span> <span class="nb">新しくして、</span><span class="nb">もう一度 ためそう。</span>';
+  function show() {
+    var a = d.getElementById('app'), w = d.getElementById('wait'); if (!w || (!gone && d.querySelector('#app.ready'))) return;
+    a.hidden = !!gone; w.className = 'bad'; w.innerHTML = '<span class="eyehole"><i></i></span><p>' + said + '</p><button class="btn go" type="button" onclick="location.reload()">もう一度 読みこむ</button>';
+  }
+  function bad(text) { if (said) return; said = text; if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', show); else show(); }
+  d.documentElement.className = 'js';
+  addEventListener('error', function (e) {
+    var t = e.target; if (!t || t === window) { if (mine(e.filename, 'js/')) bad(OLD); return; }
+    if ((t.tagName === 'SCRIPT' || t.rel === 'stylesheet') && mine(t.src || t.href)) { gone = 1; bad(NET); }
+  }, true);
+  addEventListener('unhandledrejection', function (e) { if (mine(e.reason && e.reason.stack, 'js/')) bad(OLD); });
+})(document);
+</script>
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mplus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reggae.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <section id="home" hidden>
+    <h1 id="logo" tabindex="-1" aria-label="AIことば"><b class="tag">AI</b><b>こ</b><b>と</b><b>ば</b></h1>
+    <p id="lead">この扉は、AIが<strong>合言葉</strong>を <span class="nb">言うと 開く。</span></p>
+    <button id="gate" type="button" aria-label="はじめる"><span class="eyehole"><i id="peep"></i></span></button>
+    <div id="menu">
+      <button id="bPlay" class="btn go" type="button">はじめる</button>
+      <div class="row2"><button id="bMap" class="btn" type="button">扉をえらぶ</button><button id="bFree" class="btn" type="button">無限の扉</button></div>
+      <div class="row2"><button id="bHow" class="btn" type="button">遊び方</button><button id="bNote" class="btn" type="button">発見ノート</button><button class="btn" type="button" data-opt="sound" aria-pressed="true">音 ON</button></div>
+    </div>
+  </section>
+
+  <section id="map" class="sheet" hidden>
+    <header class="bar"><button class="back" type="button" data-go="home" aria-label="もどる"></button><h2 tabindex="-1">扉をえらぶ</h2><b id="sum"></b></header>
+    <div id="chaps"></div>
+  </section>
+
+  <section id="room" hidden>
+    <header class="bar"><button class="back" type="button" id="bExit" aria-label="もどる"></button><h2 id="name" tabindex="-1"></h2><button id="state" type="button"></button><button id="bHint" type="button">ヒント</button></header>
+    <div id="goal"></div>
+    <div id="lab"><svg id="pipes" aria-hidden="true"></svg><div id="rows"></div></div>
+    <div id="talk"><button id="bReset" type="button" aria-label="ひとつ前の 置き方に もどす"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h9a5 5 0 0 1 0 10H9M9.500 4.500l-5 5 5 5"/></svg>もどす</button><p id="say" role="status"></p><button id="bMind" type="button" aria-label="AIの頭の中を見る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17.500a4.500 4.500 0 0 1-.6-8.900 5.800 5.800 0 0 1 11.200-.4 4.700 4.700 0 0 1-.6 9.300z"/><path d="M8.500 13h.01M12 13h.01M15.500 13h.01M6 21.500h.01"/></svg>頭の中</button></div>
+    <div id="hand"><div id="cards"></div></div>
+  </section>
+
+  <section id="note" class="sheet" hidden>
+    <header class="bar"><h2 class="vh" tabindex="-1">発見ノート</h2><button class="back" type="button" data-go="home" aria-label="もどる"></button><div id="tabs"><button type="button" data-t="w" aria-pressed="true">発見</button><button type="button" data-t="m" aria-pressed="false">名言</button><button type="button" data-t="h" aria-pressed="false">遊び方</button></div></header>
+    <div id="t_w"><p id="count"></p><div id="info"></div><div id="grid"></div></div>
+    <div id="t_m" hidden></div>
+    <div id="t_h" hidden></div>
+  </section>
+
+  <div id="open" aria-hidden="true" hidden><b></b><i class="l"></i><i class="r"></i></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <p id="toast" role="status" hidden></p>
+
+  <div id="brain" class="modal" role="dialog" aria-modal="true" aria-label="お知らせ" hidden><div class="card2"><div id="brainIn"></div><button class="btn" type="button" id="bBrain">とじる</button></div></div>
+  <div id="clear" class="modal" role="dialog" aria-modal="true" aria-label="扉が開いた" hidden>
+    <div class="card2"><div class="colA">
+      <h2 id="cHead"></h2>
+      <p id="cSub"></p>
+      <div id="stars" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p id="cX" hidden></p>
+      <p id="cAsk">AIは なぜ そう答えた？</p>
+      <div id="cChain"></div>
+    </div><div class="colB">
+      <p id="cWhy"></p>
+      <p id="cNews" hidden></p>
+      <div id="cTalk"><small>おまけ：AIが 3語で おふざけ作文</small><p id="cLine"></p><button id="bLike" type="button" aria-pressed="false" aria-label="名言に残す">♡</button></div>
+      <button id="bNext" class="btn go" type="button">次の扉へ</button>
+      <div class="row2"><button id="bAgain" class="btn" type="button">もう1回<small>★は 変わらない</small></button><button id="bList" class="btn" type="button">扉をえらぶ</button></div>
+    </div></div>
+  </div>
+  <noscript><p class="nojs">「AIことば」は、JavaScriptを<br>オンにすると 遊べる。</p></noscript>
+</main>
+<div id="wait" role="status"><span class="eyehole"><i></i></span><p>読みこみ中…</p><small><span class="nb">はじめの 1回だけ、</span><span class="nb">すこし 時間が かかる。</span></small></div>
+<script src="js/words.js"></script>
+<script src="js/links.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/stock.js"></script>
+<script src="js/nn.js"></script>
+<script src="js/model.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/quest.js"></script>
+<script src="js/art.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
 </html>
