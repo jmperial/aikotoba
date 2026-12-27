@@ -1,3 +1,3 @@
-# AIことば
+# AIことば（公開用）
 
-AIに合言葉を言わせて、扉を開ける謎解きパズル。いま公開の準備をしています。
+https://jmperial.github.io/aikotoba/ に 出ている 一式です。`main` ブランチの `tools/publish.js` で 作っているので、ここは 直接 直しません。
