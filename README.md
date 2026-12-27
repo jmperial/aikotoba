@@ -37,7 +37,7 @@ AIに合言葉を言わせて、扉を開ける謎解きパズルです。
 
 - このページは、遊ぶ人のデータをどこにも送りません。通信するのは、ゲームのファイル（約1.3MB）を読みこむ時だけです
 - Cookie、アクセス解析、広告、外部のサービスは使っていません
-- 遊んだ記録（開けた扉、発見した言葉、気に入った文、設定など）は、そのブラウザーの中だけに残ります。名前や日時は入っていません。「遊び方」の下の「記録を消す」で消せます
+- 遊んだ記録（開けた扉、発見した言葉、気に入った文、設定など）は、そのブラウザーの中だけに残ります。名前や日時は入っていません。「遊び方」の下の「記録を消す」で消せます（音などの設定と、消した回数の数字だけは残ります）
 - ブラウザーのデータを消すと、記録も消えます。Safariでは、7日ほど遊ばないと消えることがあります
 - 置き場所のGitHub Pagesは、安全のために、見に来た人のIPアドレスを記録しています（[GitHubの説明](https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages)）
 
@@ -61,10 +61,18 @@ AIに合言葉を言わせて、扉を開ける謎解きパズルです。
 
 直すのは `main` ブランチのファイルです。https://jmperial.github.io/aikotoba/ に出ているのは `gh-pages` ブランチで、`tools/publish.js` が作ります。
 
+最初の1回だけ、公開用のフォルダーを作ります。
+
 ```bash
-git worktree add ../aikotoba-pages gh-pages   # 最初の1回だけ
+git worktree add ../aikotoba-pages gh-pages
+```
+
+直したら、`main` に入れてから公開します。
+
+```bash
+git add -A && git commit -m "直した" && git push
 node tools/publish.js ../aikotoba-pages
-cd ../aikotoba-pages && git add -A && git commit -m "公開" && git push
+git -C ../aikotoba-pages add -A && git -C ../aikotoba-pages commit -m "公開" && git -C ../aikotoba-pages push
 ```
 
 ## 権利

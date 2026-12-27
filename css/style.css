@@ -3,14 +3,14 @@
 @font-face { font-family: "Dela Gothic One"; src: url(../fonts/dela.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Reggae One"; src: url(../fonts/reggae.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "M PLUS Rounded 1c"; src: url(../fonts/mplus.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
-:root { --zt: 1; --zu: 1; --em: 1; --ink: #1D0B1F; --room: #2B1140; --room2: #3C1B57; --yel: #FFDD00; --yel2: #FFC400; --hot: #FF2E63; --deep: #C0143F; --paper: #FFF; --soft: #5C4A5F; --pale: #E6D8F2; --good: #0B5A2E; --s: 70px;
+:root { color-scheme: only light; --zt: 1; --zu: 1; --em: 1; --ink: #1D0B1F; --room: #2B1140; --room2: #3C1B57; --yel: #FFDD00; --yel2: #FFC400; --hot: #FF2E63; --deep: #C0143F; --paper: #FFF; --soft: #5C4A5F; --pale: #E6D8F2; --good: #0B5A2E; --s: 70px;
   --d: "Dela Gothic One", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Noto Sans CJK JP", sans-serif; --m: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Noto Sans CJK JP", sans-serif; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--yel); }
 body { font: 800 calc(16px * var(--zt))/1.5 var(--m); color: var(--ink); -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
 /* 行が変わってよいのは、空白・「、。」のあと・main.js の flow() が えらんだ所だけ */
-#app { word-break: keep-all; overflow-wrap: break-word; line-break: strict; } .tally .nb { margin-right: calc(.7em * var(--em)); } .nb, .one { white-space: nowrap !important; } .one wbr { display: none; }
+#app { word-break: keep-all; overflow-wrap: break-word; line-break: strict; } .tally .nb { margin-right: calc(.7em * var(--em)); } .tally .nb:nth-of-type(3) { margin-right: 0; } .nb, .one { white-space: nowrap !important; } .one wbr { display: none; }
 /* スマホの「文字を大きくする」設定の倍率を測る字。ここだけは --zt を かけない */
 .probe { position: absolute; left: 0; top: 0; width: 10em; visibility: hidden; pointer-events: none; font: 400 20px/1 sans-serif; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } [tabindex="-1"]:focus { outline: none; }
@@ -105,7 +105,7 @@ button.out { display: block; } .out.door.go > .bub { background: var(--yel); box
 #menu::before { content: ""; position: absolute; top: -7px; left: 50%; translate: -50% 0; width: min(100vw - 36px, max(640px, 62vh)); height: 7px; background: var(--ink); } #menu { position: relative; z-index: 2; width: 100%; max-width: 400px; display: grid; gap: 12px; padding-top: 14px; border-top: 7px solid var(--ink); } #menu .btn { padding: 6px 4px; }
 
 /* ───── 一覧・ノート ───── */
-.sheet { overflow: hidden; display: flex; flex-direction: column; background: var(--yel) radial-gradient(circle at 1.5px 1.5px, var(--yel2) 2px, transparent 2.4px) 0 0 / 13px 13px; } .sheet > :not(.bar) { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; width: 100%; max-width: 520px; margin: 0 auto; padding: 4px 14px 28px; } .sheet > .bar { flex: none; } #sum { font: 400 calc(16px * var(--zt))/1 var(--d); padding-right: 8px; white-space: nowrap; }
+.sheet { overflow: hidden; display: flex; flex-direction: column; background: var(--yel) radial-gradient(circle at 1.5px 1.5px, var(--yel2) 2px, transparent 2.4px) 0 0 / 13px 13px; } .sheet > :not(.bar) { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; width: 100%; padding: 4px max(14px, calc(50% - 246px)) 28px; } .sheet > .bar { flex: none; } #sum { font: 400 calc(16px * var(--zt))/1 var(--d); padding-right: 8px; white-space: nowrap; }
 .chap { margin-bottom: 16px; padding: 12px 12px 14px; background: var(--paper); border: 4px solid var(--ink); border-radius: 20px; } .chap h3 { font-size: calc(18px * var(--zt)); } .chap p { font-size: calc(14px * var(--zu)); line-height: 1.45; color: var(--soft); margin: 2px 0 10px; } .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 10px 8px; }
 .dr { position: relative; height: 80px; border: 3px solid var(--ink); border-radius: 30px 30px 8px 8px; background: #A6542F; color: var(--paper); font: 400 calc(20px * var(--zt))/1 var(--d); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; } .dr small { font: 800 calc(13px * var(--zt))/1 var(--m); letter-spacing: calc(-.02em * var(--em)); } .dr.done { background: #FFF3A0; color: var(--ink); } .dr.done { gap: 3px; } .dr.done img { width: 32px; height: 32px; } .dr.done i { font: 800 calc(12px * var(--zt))/1 var(--m); color: var(--soft); } .dr[aria-disabled] { background: #6E5A78; color: #E9DFEF; } .dr.next { box-shadow: 0 0 0 4px var(--hot); } .st { color: #7A4A00; font: 800 calc(13px * var(--zt))/1 var(--m); letter-spacing: 1px; }
 #note .bar { height: 56px; } #tabs { background: var(--ink); flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; } #tabs button { min-height: 44px; background: var(--paper); font: 400 calc(15px * var(--zt))/1 var(--d); } #tabs button + button { border-left: 3px solid var(--ink); } #tabs [aria-pressed="true"] { background: var(--ink); color: var(--yel); }
@@ -160,3 +160,5 @@ button.out { display: block; } .out.door.go > .bub { background: var(--yel); box
 @media (max-width: 299px) { #goal, .snug #goal { gap: 3px 8px; padding-left: 7px; padding-right: 7px; } #goal .n2 { gap: 4px; } #goal .n2 + .n2 { padding-left: 7px; } #goal .n2 img, .snug #goal .n2 img { width: 26px; height: 26px; } #goal .n2 b, .snug #goal .n2 b { font-size: calc(15px * var(--zt)); } #goal .n3 b, .snug #goal .n3 b { font-size: calc(13px * var(--zt)); } .snug #goal .g:not(.n2, .n3) b { font-size: calc(16px * var(--zt)); } }
 /* パソコンの 広い画面では、上の帯・合言葉・下の説明を まん中に まとめる（はしまで のびると、押す所が 遠い） */
 @media (min-width: 900px) and (min-height: 600px) { #room > .bar, #goal, #talk { justify-self: center; width: min(100% - 20px, 860px); margin-left: 0; margin-right: 0; } }
+/* 色を 強くする 設定（ハイコントラスト）でも、色や 形で 伝えている所は 消さない */
+@media (forced-colors: active) { #gate, .out.door, .row > i.ar, #stars, .odds i, #count i, #tabs [aria-pressed="true"], .dr { forced-color-adjust: none; } .sock.now > .hole { border-color: Highlight; } }

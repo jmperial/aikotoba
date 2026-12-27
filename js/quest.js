@@ -30,7 +30,8 @@
       this.sock.forEach(l => l.forEach(s => { if (s) s.card = -1; })); this.cards.forEach(c => { if (c.at) this.sock[c.at[0]][c.at[1]].card = c.i; }); return this.cards.map((c, i) => ({ i, from: was[i], to: c.at })).filter(m => String(m.from) !== String(m.to));
     }
     step() { // 置いたあとに呼ぶ。答えを出し直して、発見メモをつける
-      const q = this.now = this.run(), news = []; q.rows.forEach((o, r) => { if (this.heard[r] !== o.key || !o.out) this.heard[r] = ''; if (!o.res || !o.out) return; const a = Brain.order(o.words), key = a.join() + '=' + o.out; if (!this.memo.some(m => m.key === key)) { this.memo.push({ key, a, w: o.out, p: o.res.p }); if (!q.L || this.b.ask(a).w === o.out) news.push([a, o.out]); } }); // 授業のせいで変わった答えは、発見ノートに書かない（ほかの扉では そう言わないから）
+      const q = this.now = this.run(), news = [], wait = this.st.rows.some((row, r) => row.teach && !q.rows[r].full); q.rows.forEach((o, r) => { if (this.heard[r] !== o.key || !o.out) this.heard[r] = ''; if (!o.res || !o.out) return; const a = Brain.order(o.words), key = a.join() + '=' + o.out, e = wait && !this.st.rows[r].in.includes(0) ? 1 : 0, m = this.memo.find(m => m.key === key); // e: 授業の枠が 空いている間に、自分で 置く枠の ないAIが かってに 答えた分。「一発」では 数えない
+        if (m) { if (!e) m.e = 0; } else { this.memo.push({ key, a, w: o.out, p: o.res.p, e }); if (!q.L || this.b.ask(a).w === o.out) news.push([a, o.out]); } }); // 授業のせいで変わった答えは、発見ノートに書かない（ほかの扉では そう言わないから）
       return { q, news };
     }
     // ───── まちがい: 扉の前のAIに読ませて、合言葉とちがう言葉を言ったら1回。扉のないAIは、何度ためしても数えない ─────
@@ -42,7 +43,7 @@
     get sure() { return this.cards.filter(c => !c.junk && !c.lock).length < 2; } // 使えるカードが あと1枚なら、もう教えることがない
     get cost() { return this.stars > 1 && !this.sure && (this.hints === 0 || this.hints === 2) ? 1 : 0; } // つぎのヒントで減る★
     get clean() { return !this.miss && !this.hints; }
-    get first() { return this.clean && this.memo.length <= this.st.rows.filter(row => !row.teach).length; } // どのAIにも、1回しか読ませていない
+    get first() { return this.clean && this.memo.filter(m => !m.e).length <= this.st.rows.filter(row => !row.teach).length; } // どのAIにも、1回しか読ませていない
 
     // ───── ヒント: 少しずつ くわしくなる。（なぞなぞの扉は 答えのぼやけた絵 →） とちゅうの言葉の ぼやけた絵 → 言葉 → 使わないカード → 置き場所 ─────
     face() { // ①と②を入れかえても同じ形の扉では、いま作っている向きに ヒントを合わせる

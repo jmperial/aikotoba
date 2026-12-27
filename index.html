@@ -20,11 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFDD00">
+<meta name="color-scheme" content="only light">
 <script>
 /* 読みこみ中の 表示を 出す。ファイルが 届かない・動かない時は、わけと「もう一度 読みこむ」を 出す（黄色いだけの 画面で 止まらないように） */
 (function (d) {
   var said, gone, here = location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, ''), mine = function (u, dir) { return String(u || '').indexOf(here + (dir || '')) >= 0; }; // gone: 要る ファイルが 届かなかった
-  var NET = '読みこめなかった。<br><span class="nb">電波の よい所で、</span><span class="nb">もう一度 ためそう。</span>', OLD = '<span class="nb">このブラウザーでは</span> <span class="nb">動かなかった。</span><br><span class="nb">Chromeか Safariを</span> <span class="nb">新しくして、</span><span class="nb">もう一度 ためそう。</span>';
+  var NET = '読みこめなかった。<br><span class="nb">電波の よい所で、</span><wbr><span class="nb">もう一度 ためそう。</span>', OLD = '<span class="nb">このブラウザーでは</span> <span class="nb">動かなかった。</span><br><span class="nb">Chromeか Safariを</span> <span class="nb">新しくして、</span><wbr><span class="nb">もう一度 ためそう。</span>';
   function show() {
     var a = d.getElementById('app'), w = d.getElementById('wait'); if (!w || (!gone && d.querySelector('#app.ready'))) return;
     a.hidden = !!gone; w.className = 'bad'; w.innerHTML = '<span class="eyehole"><i></i></span><p>' + said + '</p><button class="btn go" type="button" onclick="location.reload()">もう一度 読みこむ</button>';
@@ -80,8 +81,8 @@
   <canvas id="fx" aria-hidden="true"></canvas>
   <p id="toast" role="status" hidden></p>
 
-  <div id="brain" class="modal" role="dialog" aria-modal="true" aria-label="お知らせ" hidden><div class="card2"><div id="brainIn"></div><button class="btn" type="button" id="bBrain">とじる</button></div></div>
-  <div id="clear" class="modal" role="dialog" aria-modal="true" aria-label="扉が開いた" hidden>
+  <div id="brain" class="modal" role="dialog" aria-modal="true" aria-label="お知らせ" aria-describedby="brainIn" hidden><div class="card2"><div id="brainIn"></div><button class="btn" type="button" id="bBrain">とじる</button></div></div>
+  <div id="clear" class="modal" role="dialog" aria-modal="true" aria-label="扉が開いた" aria-describedby="cHead cWhy" hidden>
     <div class="card2"><div class="colA">
       <h2 id="cHead"></h2>
       <p id="cSub"></p>
@@ -99,7 +100,7 @@
   </div>
   <noscript><p class="nojs">「AIことば」は、JavaScriptを<br>オンにすると 遊べる。</p></noscript>
 </main>
-<div id="wait" role="status"><span class="eyehole"><i></i></span><p>読みこみ中…</p><small><span class="nb">はじめの 1回だけ、</span><span class="nb">すこし 時間が かかる。</span></small></div>
+<div id="wait" role="status"><span class="eyehole"><i></i></span><p>読みこみ中…</p><small><span class="nb">はじめの 1回だけ、</span><wbr><span class="nb">すこし 時間が かかる。</span></small></div>
 <script src="js/words.js"></script>
 <script src="js/links.js"></script>
 <script src="js/stages.js"></script>
